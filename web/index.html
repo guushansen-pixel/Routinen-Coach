@@ -58,6 +58,37 @@ ul { margin: 6px 0; padding-left: 20px; } li { margin: 4px 0; }
 #modal > div { background: var(--card); width: 100%; max-width: 560px; max-height: 92%; overflow-y: auto; border-radius: 16px 16px 0 0; padding: 16px 16px calc(var(--sab) + 16px); }
 #modal h3 { margin: 0 0 6px; }
 .btns { display: flex; gap: 8px; margin-top: 12px; } .btns button { flex: 1; }
+/* ====================================================================
+   Design 2026 (seit v1.2) - gemeinsame Grundlage aus Breathe Well 2.9,
+   eigene Akzentfarbe Limette. Nur Tokens und Bausteine, die Regeln oben bleiben.
+   ==================================================================== */
+:root {
+  --bg: #0C1220; --card: #141D30; --line: #22304A; --txt: #E9EEF6; --muted: #8E9BB3;
+  --acc: #B5D96A; --on-acc: #172205; --good: #5BD19A; --bad: #F08A7A; --warn: #F2C14E;
+  --chip: #1B2740; --field: #0A1020; --shadow: 0 1px 0 rgba(255,255,255,0.03) inset, 0 6px 18px rgba(0,0,0,0.25);
+}
+html, body { -webkit-font-smoothing: antialiased; }
+body { background: radial-gradient(120% 50% at 10% -5%, rgba(181,217,106,0.14), transparent 60%), radial-gradient(90% 40% at 100% 0%, rgba(110,140,255,0.12), transparent 60%), var(--bg) fixed; min-height: 100vh; }
+header h1 { font-weight: 800; letter-spacing: -0.02em; }
+.card { border: none; border-radius: 20px; padding: 16px; box-shadow: var(--shadow); }
+.card h2 { color: var(--acc); font-size: 12px; letter-spacing: .08em; font-weight: 700; }
+.big { font-weight: 800; letter-spacing: -0.02em; }
+button, .chip, a.btn { background: var(--chip); border: none; border-radius: 14px; }
+button.primary { background: var(--acc); color: var(--on-acc); border-radius: 999px; box-shadow: 0 6px 16px rgba(181,217,106,0.25); }
+button.ghost { background: none; box-shadow: inset 0 0 0 1px var(--line); }
+.chip { border-radius: 999px; }
+.chip.on { background: var(--acc); color: var(--on-acc); }
+.item { border-top-color: rgba(255,255,255,0.06); }
+textarea, input[type=text], input[type=number] { background: var(--field); border-color: var(--line); border-radius: 12px; }
+.bar { background: var(--field); }
+.bar i { background: linear-gradient(90deg, var(--acc), rgba(255,255,255,0.6)); }
+#modal { background: rgba(4,8,16,.6); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+#modal > div { border-radius: 24px 24px 0 0; box-shadow: 0 -10px 40px rgba(0,0,0,.4); }
+#run { background: radial-gradient(120% 50% at 10% -5%, rgba(181,217,106,0.14), transparent 60%), radial-gradient(90% 40% at 100% 0%, rgba(110,140,255,0.12), transparent 60%), var(--bg); }
+#ball { background: radial-gradient(circle, var(--acc), #3A4A16); box-shadow: 0 0 50px rgba(181,217,106,0.30); }
+.item .no { background: var(--chip); }
+.days i { background: var(--field); border-radius: 6px; }
+.step button { border-radius: 999px; }
 </style>
 </head>
 <body>
@@ -381,7 +412,7 @@ VIEWS.info = () => {
     '<div class="card"><h2>Videos und Texte</h2><div class="small">Die App enthält keine Videos und keine Texte aus Büchern oder von Webseiten; die gehören den Autoren. Zu jeder Übung kannst du einen Link speichern, zum Beispiel auf das offizielle Video. Er öffnet sich im Browser oder in der Video-App. Ohne Link führt der Knopf zu einer Video-Suche nach dem Namen der Übung.</div></div>' +
     '<div class="card"><h2>Eigene Systeme</h2><div class="small">Über „+ Eigenes“ legst du ein weiteres Programm an: Name, dann eine Übung je Zeile als „Name | Hinweis | Link“; eine Zeile mit # beginnt einen neuen Teil. So lässt sich jede feste Routine abbilden.</div></div>' +
     '<div class="card"><h2>Ehrlich eingeordnet</h2><ul class="small"><li>Zu The Happy Body sind nur drei Übungen samt Platz durch die offizielle Seite belegt. Die übrigen Namen und die Zahlen (Runden, Wiederholungen, Gewichtsanteile) stammen aus einer einzelnen Drittquelle. Gleich sie mit dem Buch ab, bevor du dich darauf verlässt.</li><li>Die Sekunden je Atemschritt sind ein Startwert der App.</li><li>Die App sieht nicht, ob du eine Übung richtig machst. Für die Technik sind Video, Buch oder ein Trainer da.</li><li>Bei Schmerzen aufhören. Nach Verletzungen vorher mit Arzt oder Physiotherapie abklären.</li></ul></div>' +
-    '<div class="muted small">Routinen-Coach v1.0</div>';
+    '<div class="muted small">Routinen-Coach v1.2</div>';
 };
 function render(name) {
   if (!VIEWS[name]) name = 'home';

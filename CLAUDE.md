@@ -64,3 +64,5 @@ ungeöffnete Suchtreffer.
 Offen: ob Links im WebView wirklich im Browser bzw. der YouTube-App
 aufgehen, ob der Atem-Takt passt (1,5 s je Schritt ist geschätzt), Icon
 ansehen.
+
+v1.2 (code 3, 2026-12-07): Design 2026 (gemeinsame Grundlage aus Breathe Well 2.9, Akzent Limette #B5D96A): angehängter CSS-Block „Design 2026“ am Ende des Styles, nur Tokens und Bausteine, alte Regeln bleiben. Nachtblau, Karten ohne Rahmen mit Schatten, Pillen-Knöpfe, Atemkugel mit Lichthof. Nur CSS plus Versionsanzeige; im Browser geprüft (Start, Ablauf). Testserver-Eintrag `routinen-coach` (Port 8220) in der Workspace-`.claude/launch.json` ergänzt.
